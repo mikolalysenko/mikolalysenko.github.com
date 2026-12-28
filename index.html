@@ -1,319 +1,365 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mikola Lysenko · RatNES, graphics and software security</title>
-<meta name="description" content="I lead the Patches team at Socket and created regl and RatNES. Explore my game hacks, WebGL projects, voxel terrain demos and 0 FPS research.">
+<title>Mikola Lysenko · Founding Engineer at Socket</title>
+<meta name="description" content="I lead the Patches team at Socket. My work spans software security, formal methods, artificial intelligence, computer graphics and scientific computing.">
 <style>
-  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #5f6368; --bg: #fdfdfc; --link: #0b57d0; --rule: #e3e3e0; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #ececec; --muted: #a8a8a8; --bg: #161616; --link: #8ab4f8; --rule: #333; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
-  .role { color: var(--muted); margin: 0 0 .85rem; }
-  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 2.25rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-  ul { padding-left: 1.1rem; margin: .25rem 0; }
-  li { margin: .3rem 0; }
-  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-  .links, .feature-links { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; }
-  .links a { white-space: nowrap; }
-  .inline, .index { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
-  .index { margin-top: 1.1rem; gap: .35rem .9rem; font-size: .88rem; }
-  .index a { color: var(--muted); text-decoration: none; }
-  .index a:hover, .index a:focus-visible { color: var(--link); text-decoration: underline; }
-  h3 { font-size: 1.18rem; margin: 1.4rem 0 .35rem; line-height: 1.3; letter-spacing: -.015em; }
-  h3 + p, h2 + p { margin-top: .5rem; }
-  [id] { scroll-margin-top: 1.25rem; }
-  .games { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); list-style: none; gap: 1.25rem 1.75rem; padding: 0; margin: 1rem 0; }
-  .games li { margin: 0; line-height: 1.4; }
-  .games li > a:first-child { font-weight: 650; }
-  .games li > a:last-child { font-size: .88rem; }
-  .games p { margin: .3rem 0; }
-  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-  .feature { margin-top: 1.15rem; border-top: 2px solid var(--fg); padding-top: 1.25rem; scroll-margin-top: 1rem; }
-  .kicker { font-size: .92rem; font-weight: 550; margin: 0; }
-  .feature h2 { margin: .65rem 0 .9rem; padding: 0; border: 0; text-transform: none; font-size: clamp(1.65rem,5vw,2.45rem); color: inherit; line-height: 1.14; letter-spacing: -.03em; text-wrap: balance; }
-  .feature p { margin-block: .85rem; }
-  .feature .kicker { margin-top: 0; }
-  .times { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; border-block: 1px solid var(--rule); margin: 1.25rem 0; padding: 1rem 0; }
-  .times dt, .feature-links, .thanks { font-size: .94rem; }
-  .times dt { text-wrap: balance; }
-  .times dd { margin: .15rem 0 0; font: 650 clamp(1.65rem,6vw,2.25rem)/1.2 ui-monospace, monospace; letter-spacing: -.04em; }
-  .times dd span { color: var(--muted); font: 400 .95rem/1.4 system-ui, sans-serif; letter-spacing: normal; }
-  .thanks { color: var(--muted); }
-  .feature-links, .projects li > a:first-child { font-weight: 550; }
-  .projects li { margin-block: .8rem; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-  @media (max-width: 32rem) {
-    main { padding: 1.6rem 1.1rem 2.5rem; }
-    .links { gap: .4rem .9rem; }
-    .times dd span { display: block; }
-    .times dt { font-size: .86rem; }
-    .times { gap: .7rem; }
-    .games { grid-template-columns: 1fr; }
+  :root {
+    color-scheme: light dark;
+    --paper: #fff;
+    --ink: #14283a;
+    --body: #263b4a;
+    --muted: #495f70;
+    --link: #00635f;
+    --rule: #bdd2d0;
   }
-  .note { color: var(--muted); font-size: .9rem; }
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10191e;
+      --ink: #f1f6fa;
+      --body: #dde6ee;
+      --muted: #b3c4cd;
+      --link: #81ded1;
+      --rule: #3a5259;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--body);
+    font: 1rem/1.48 system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-wrap: anywhere;
+  }
+  main { max-width: 53rem; margin: 0 auto; padding: 2.6rem 1.4rem; }
+  header, nav, footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.15rem; }
+  header, footer { justify-content: space-between; }
+  nav, footer { font-size: .94rem; }
+  h1 { margin: 0; font: bold 2.15rem/1.15 Georgia, serif; letter-spacing: -.035em; color: var(--ink); }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    color: var(--link);
+    margin: 1.65rem 0 .7rem;
+    font-size: .86rem;
+    text-transform: uppercase;
+    letter-spacing: .105em;
+  }
+  h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+  h3 { margin: .9rem 0 .3rem; color: var(--ink); font-size: 1rem; }
+  p, ul { margin: .55rem 0; }
+  ul { padding-left: 1.15rem; }
+  li { margin: .32rem 0; }
+  strong, dt { color: var(--ink); font-weight: 650; }
+  a { color: var(--link); text-underline-offset: .16em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 1px; }
+  [id] { scroll-margin-top: 1rem; }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 11.8rem 1fr; gap: 0 1rem; margin-top: .62rem; }
+  dd { margin: 0; }
+  p, dd { text-wrap: pretty; }
+  .reference { display: inline-block; text-wrap: balance; }
+  #background dl { margin-top: 1rem; }
+  #background dt { color: var(--muted); font-size: .93rem; padding-top: .08rem; font-variant-numeric: tabular-nums; }
+  #games ul { padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.4rem; }
+  #games li { margin: 0; }
+  #games a { font-weight: 600; }
+  aside { margin-top: 1.7rem; }
+  details, footer { border-top: 1px solid var(--rule); }
+  details { font-size: .95rem; }
+  details[open] { padding-bottom: .8rem; }
+  summary { font-weight: 600; color: var(--ink); cursor: pointer; padding: .65rem 0; }
+  #education { border: 0; margin-top: .5rem; font-size: .92rem; color: var(--muted); }
+  #education summary { padding: .3rem 0; font-weight: 500; color: var(--muted); }
+  summary::marker, summary:hover { color: var(--link); }
+  footer { padding-top: 1rem; color: var(--muted); }
+  @media screen and (max-width: 41rem) {
+    main { padding: 1.6rem 1.08rem 2rem; }
+    header { display: block; }
+    nav { gap: .55rem .9rem; margin-top: .8rem; }
+    h1 { font-size: 2rem; }
+    footer { font-size: .87rem; gap: .5rem .75rem; }
+    dl > div, #games ul { grid-template-columns: 1fr; margin-top: .8rem; }
+    h2 { margin-top: 1.45rem; }
+  }
+  @page { margin: .58in; }
+  @media print {
+    body { font-size: 10.5pt; line-height: 1.32; }
+    main { max-width: none; padding: 0; }
+    h1 { font-size: 24pt; }
+    h2 { font-size: 9pt; margin: 13pt 0 5pt; }
+    nav, #background dt { font-size: 9.5pt; }
+    #background dl, dl > div { margin-top: 5pt; }
+    dl > div { grid-template-columns: 124pt 1fr; gap: 9pt; break-inside: avoid; }
+    a { text-decoration: none; }
+    aside, footer, .download, #education { display: none; }
+  }
 </style>
 </head>
 <body>
 <main id="top">
-  <h1>Mikola Lysenko</h1>
-  <p class="role">Founding Engineer at <a href="https://socket.dev">Socket</a> · I lead the <a href="#socket">Patches team</a></p>
+  <header>
+    <h1>Mikola Lysenko</h1>
+    <nav aria-label="Contact and résumé">
+      <a href="https://github.com/mikolalysenko">GitHub</a>
+      <a href="https://www.linkedin.com/in/mikola-lysenko-018963b6/">LinkedIn</a>
+      <a href="https://0fps.net">0fps.net</a>
+      <a href="https://x.com/MikolaLysenko">X</a>
+      <a class="download" href="Mikola-Lysenko-Public.pdf">Résumé (PDF)</a>
+    </nav>
+  </header>
 
-  <nav class="links" aria-label="Profiles and writing">
-    <a href="https://github.com/mikolalysenko">GitHub</a>
-    <a href="https://www.linkedin.com/in/mikola-lysenko-018963b6/">LinkedIn</a>
-    <a href="https://0fps.net">Blog (0fps.net)</a>
-    <a href="https://x.com/MikolaLysenko">X</a>
-    <a href="https://www.npmjs.com/~mikolalysenko">npm</a>
-  </nav>
-  <nav class="index" aria-label="On this page">
-    <a href="#projects">Projects</a>
-    <a href="#games">Games</a>
-    <a href="#voxels">Voxels</a>
-    <a href="#open-source">Libraries</a>
-    <a href="#tensors">Tensors</a>
-    <a href="#writing">Writing</a>
-    <a href="#background">Background</a>
-    <a href="#talks">Talks</a>
-    <a href="#research">Research</a>
-  </nav>
-
-  <section class="feature" id="ratnes" aria-labelledby="question">
-    <p class="kicker"><a href="https://github.com/mikolalysenko/ratnes">RatNES</a> · NES emulation in <a href="https://github.com/anthropics/rattle">Rattle</a></p>
-    <h2 id="question">How fast can you finish <em>Super Mario Bros.</em>?</h2>
-    <p>I built RatNES to find out. The fun part is that a single replay can show a time
-    is possible, but proving it’s the fastest means ruling out every shorter run.</p>
-
-    <dl class="times">
-      <div><dt><a href="https://github.com/mikolalysenko/ratnes/blob/main/runs/README.md">Our public replay</a></dt>
-        <dd>3,416 <span>frames</span></dd></div>
-      <div><dt><a href="https://github.com/mikolalysenko/ratnes/blob/main/docs/optimality.md#the-3389-frame-replay">Elián’s replay</a></dt>
-        <dd>3,389 <span>frames</span></dd></div>
+  <section id="background" aria-labelledby="background-title">
+    <h2 id="background-title">Background</h2>
+    <p id="socket">I’m a founding engineer at <a href="https://socket.dev">Socket</a>, where I lead the
+      <a href="https://github.com/SocketDev/socket-patch">Patches team</a>. We backport security fixes to the
+      versions of open source packages developers already use.</p>
+    <p>I like solving hard problems. Right now I’m interested in using formal methods and artificial intelligence to write and verify software.
+      I also coach students for <a href="https://mathkangaroo.org/mks/">Math Kangaroo</a>.</p>
+    <dl>
+      <div>
+        <dt>2021–present</dt>
+        <dd><strong>Socket</strong> · Built our <a href="https://socket.dev/blog/using-gpt-at-work">LLM-based malware scanner</a>.
+          Co-inventor on <a href="#patents">seven US patents</a>, including one for
+          <a href="https://docs.socket.dev/docs/precomputed-reachability">precomputed reachability</a>. Our patches cover
+          <a href="https://socket.dev/blog/zero">100% of known, patchable RubyGems CVEs</a> reviewed before December 1, 2026.</dd>
+      </div>
+      <div>
+        <dt>2016–2021</dt>
+        <dd><strong>Codemao</strong> · Chief Scientist. Led a team of 20 and built the engine for Box3,
+          a multiplayer voxel platform with 10,000 daily users.</dd>
+      </div>
+      <div>
+        <dt>2013–2016</dt>
+        <dd><strong>Plotly</strong> · Wrote the <a href="https://github.com/gl-vis">WebGL backend</a> for interactive 2D and 3D charts.</dd>
+      </div>
     </dl>
-
-    <p>Both runs are tool-assisted. We count from the first press of Start to the first
-    victory frame. Elián saved 27 frames. <a href="https://github.com/mikolalysenko/ratnes/blob/main/docs/optimality.md#the-statement">The minimum is still open.</a></p>
-    <p class="thanks">Our replay follows <a href="https://tasvideos.org/1715M">HappyLee’s route</a>
-    through the 1-1 bonus room and uses MrWint’s <a href="https://github.com/MrWint/smb-opt">smb-opt</a>.
-    Thanks to the <a href="https://github.com/mikolalysenko/ratnes/blob/main/runs/README.md#publication-credits">TAS researchers and movie authors</a>
-    and to <a href="https://github.com/100thCoin/AccuracyCoin">100thCoin</a> and the other <a href="https://github.com/mikolalysenko/ratnes/blob/main/docs/test-roms.md#benchmark-credits">hardware test authors</a>.</p>
-    <p class="feature-links"><a href="https://github.com/mikolalysenko/ratnes/issues/25">Join the proof discussion</a>
-      <a href="https://raw.githubusercontent.com/mikolalysenko/ratnes/main/docs/media/nes-formal-spec.pdf">The NES on one sheet (PDF)</a></p>
-  </section>
-
-  <h2 id="projects">Recent projects</h2>
-  <ul class="projects">
-    <li><a href="https://github.com/mikolalysenko/ratnes">RatNES</a> models the NES one CPU cycle at a time.
-      Try the <a href="https://github.com/mikolalysenko/ratnes/blob/main/runs/README.md">tool-assisted replays</a>
-      for <em>Super Mario Bros.</em>, <em>The Legend of Zelda</em>, <em>Battletoads</em> and <em>Contra</em>.</li>
-    <li><a href="https://github.com/mikolalysenko/ratnes/tree/main/tools/sentar">Sentar</a>
-      looks for controller inputs that could reproduce a recording. In the
-      <a href="https://github.com/mikolalysenko/ratnes/releases/tag/sentar-examples-2026-12-27">LeKukie example</a>,
-      two input sequences produced identical video and audio despite differing in 9,039 entries.</li>
-    <li><a href="https://github.com/mikolalysenko/sdf-avbd">Signed Distance Physics</a>
-      finds contacts between shapes defined by functions. Try the
-      <a href="https://mikolalysenko.github.io/sdf-avbd/demo/?scene=04_vthread_nut_and_bolt&amp;cutaway=1&amp;play=1">nut and bolt in WebGPU</a>,
-      <a href="https://mikolalysenko.github.io/sdf-avbd/demo/">pick another scene</a>
-      or browse the <a href="https://mikolalysenko.github.io/sdf-avbd/results/">benchmark results</a>.</li>
-    <li><a href="https://github.com/mikolalysenko/ratdis">ratdis</a> is a Redis-compatible cache.
-      <a href="https://github.com/mikolalysenko/ratgnix">ratgnix</a> is an HTTP reverse proxy and load balancer.
-      I built both to try out checked contracts in Rattle.</li>
-    <li><a href="https://github.com/mikolalysenko/novastar-coex">NovaStar COEX for Home Assistant</a>
-      lets me adjust an LED wall’s brightness and switch inputs over the local network.</li>
-  </ul>
-
-  <section id="games" aria-labelledby="games-title">
-    <h2 id="games-title">AI-assisted game hacks</h2>
-    <ul class="games">
-      <li><a href="https://mikolalysenko.github.io/shrek-trigger/">Shrek Trigger</a>
-        <p>Shrek and friends travel through time in a parody of <em>Chrono Trigger</em>.</p>
-        <a href="https://github.com/mikolalysenko/shrek-trigger" aria-label="Shrek Trigger project on GitHub">Project on GitHub</a></li>
-      <li><a href="https://mikolalysenko.github.io/secret-of-goku/">Secret of Goku</a>
-        <p>Fly across <em>Secret of Mana</em> and punch your way through the story.</p>
-        <a href="https://github.com/mikolalysenko/secret-of-goku" aria-label="Secret of Goku project on GitHub">Project on GitHub</a></li>
-      <li><a href="https://mikolalysenko.github.io/smw-street-fighter/">Super Mario World II — The World Warrior</a>
-        <p>Twelve <em>Street Fighter</em> characters take on Dinosaur Land.</p>
-        <a href="https://github.com/mikolalysenko/smw-street-fighter" aria-label="Super Mario World II — The World Warrior project on GitHub">Project on GitHub</a></li>
-      <li><a href="https://mikolalysenko.github.io/final-seinfeld-7/">Final Seinfeld 7</a>
-        <p>Jerry, George, Elaine and Kramer star in a parody of <em>Final Fantasy VII</em>.</p>
-        <a href="https://github.com/mikolalysenko/final-seinfeld-7" aria-label="Final Seinfeld 7 project on GitHub">Project on GitHub</a></li>
-    </ul>
-    <p class="note">For Shrek Trigger and Secret of Goku, bring your own copy of the original SNES game.</p>
-  </section>
-
-  <section id="voxels" aria-labelledby="voxel-title">
-    <h2 id="voxel-title">Voxels and geometry at 0 FPS</h2>
-    <h3 id="mario">Reconstructing Mario in 3D</h3>
-    <p>What would an 8-bit sprite look like from the side? In
-      <a href="https://0fps.net/2012/09/18/turning-8-bit-sprites-into-printable-3d-models/">Turning 8-Bit Sprites into Printable 3D Models</a>,
-      I used space carving to turn flat views of Mario into a model you could print.
-      <a href="https://makezine.com/article/digital-fabrication/3d-printing-workshop/fun-3d-projects/"><em>Make</em> featured the project</a>
-      in its 3D printing coverage.</p>
-
-    <h3 id="life">Conway’s Game of Life on curved surfaces</h3>
-    <p>Try <a href="https://mikolalysenko.github.io/MeshLife/">MeshLife</a> on a sphere, a torus or a Möbius strip.
-      I started with <a href="https://arxiv.org/abs/1111.1567">Stephan Rafler’s SmoothLife</a>
-      and worked out how a cell’s neighborhood changes on a curved mesh.
-      <a href="https://0fps.net/2012/11/19/conways-game-of-life-for-curved-surfaces-part-1/">Part 1</a> ·
-      <a href="https://0fps.net/2012/11/28/conways-game-of-life-for-curved-surfaces-part-2/">Part 2</a></p>
-
-    <h3 id="terrain">Voxel terrain and meshing</h3>
-    <ul class="projects">
-      <li><a href="https://0fps.net/2012/06/30/meshing-in-a-minecraft-game/">Greedy meshing</a>
-        merges neighboring block faces into larger rectangles.
-        <a href="MinecraftMeshes/">Compare meshers</a> ·
-        <a href="https://0fps.net/2012/07/07/meshing-minecraft-part-2/">Monotone meshing</a> ·
-        <a href="MinecraftMeshes2/">Colored meshes</a> · <a href="TJunctions/">T-junctions</a></li>
-      <li><a href="https://0fps.net/2012/07/10/smooth-voxel-terrain-part-1/">Smooth voxel terrain</a>
-        leads to <a href="https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/">Naive Surface Nets</a>,
-        my simplified approach to <a href="https://www.merl.com/publications/TR99-24">Sarah Frisken Gibson’s surface nets</a>.
-        <a href="Isosurface/">Compare the algorithms</a> ·
-        <a href="https://github.com/mikolalysenko/isosurface">Source</a></li>
-      <li><a href="https://0fps.net/2012/07/21/simplifying-isosurfaces-part-1/">Simplifying isosurfaces</a>
-        covers <a href="https://0fps.net/2012/08/20/simplifying-isosurfaces-part-2/">volume sampling</a>.
-        <a href="Downsample/">Compare filters</a> ·
-        <a href="https://0fps.net/2018/03/03/a-level-of-detail-method-for-blocky-voxels/">Level of detail for blocky voxels</a></li>
-      <li><a href="https://0fps.net/2012/01/14/an-analysis-of-minecraft-like-engines/">Voxel engine design</a> ·
-        <a href="https://0fps.net/2013/07/03/ambient-occlusion-for-minecraft-like-worlds/">Ambient occlusion</a> ·
-        <a href="https://0fps.net/2013/07/09/texture-atlases-wrapping-and-mip-mapping/">Texture atlases and mipmaps</a> ·
-        <a href="https://0fps.net/2018/02/21/voxel-lighting/">Voxel lighting</a></li>
-    </ul>
+    <details id="education">
+      <summary>Education and honors</summary>
+      <p>BS in computer science, Michigan Tech. Doctoral studies in computer science and mechanical engineering, UW–Madison.</p>
+      <p>ACM ICPC World Finalist in
+          <a href="https://icpc.global/community/history/brochures/world-finals-2008-brochure.pdf#page=19">2008</a> and
+          <a href="https://icpc.global/community/history/brochures/world-finals-2009-brochure.pdf#page=41">2009</a>.
+          <a href="https://archive.cra.org/CRN/articles/jan08/awards.html">CRA Outstanding Undergraduate Researcher Award</a>,
+          Honorable Mention (2008).</p>
+    </details>
   </section>
 
   <section id="open-source" aria-labelledby="library-title">
-    <h2 id="library-title">Graphics and scientific computing</h2>
-    <h3 id="webgl">WebGL</h3>
-    <p>I created <a href="https://github.com/regl-project/regl">regl</a> to express WebGL draw calls
-      as functions. <a href="https://mikolalysenko.github.io/regl-presentation/">My introduction to regl</a>
-      walks through the idea. I also co-founded <a href="https://stack.gl">stack.gl</a>,
-      a collection of small graphics modules.
-      <a href="https://github.com/glslify/glslify">glslify</a> brings modules to shader code and
-      <a href="https://github.com/stackgl/headless-gl">headless-gl</a> runs WebGL in Node.</p>
-    <p class="inline"><a href="https://github.com/stackgl">stackgl on GitHub</a>
-      <a href="https://github.com/gl-vis">gl-vis</a>
-      <a href="https://github.com/mikolalysenko/sdf-physics">Early WebGPU physics</a></p>
+    <h2 id="library-title">Open source and research</h2>
+    <dl>
+      <div>
+        <dt>Software engineering</dt>
+        <dd>Co-authored <a href="https://arxiv.org/abs/2606.22704">VeriPort</a> on automated patch backports
+          and <a href="https://arxiv.org/abs/2610.36254">Instant Software Factories</a> on coding agents.</dd>
+      </div>
+      <div id="webgl">
+        <dt>WebGL</dt>
+        <dd>Created <a href="https://github.com/regl-project/regl">regl</a> and co-founded
+          <a href="https://stack.gl">stack.gl</a> for graphics in JavaScript.</dd>
+      </div>
+      <div id="tensors">
+        <dt>Scientific computing</dt>
+        <dd>Founded <a href="https://github.com/scijs">scijs</a>, wrote
+          <a href="https://github.com/scijs/ndarray">ndarray</a> and <a href="https://github.com/scijs/cwise">cwise</a>,
+          and described
+          <span class="reference"><a href="https://0fps.net/2013/05/28/cache-oblivious-array-operations/">cache-oblivious tensor scans</a> in 2013.</span></dd>
+      </div>
+      <div id="voxels">
+        <dt id="voxel-title">Voxel terrain</dt>
+        <dd id="terrain">Wrote about <a href="https://0fps.net/2012/06/30/meshing-in-a-minecraft-game/">greedy meshing</a>
+          and developed <a href="https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/">Naive Surface Nets</a>. <a href="Isosurface/">Demo</a></dd>
+      </div>
+      <div id="mario">
+        <dt>3D reconstruction</dt>
+        <dd><a href="https://0fps.net/2012/09/18/turning-8-bit-sprites-into-printable-3d-models/">Turned 8-bit Mario sprites into a 3D model</a>.
+          <span class="reference"><a href="https://makezine.com/article/digital-fabrication/3d-printing-workshop/fun-3d-projects/"><em>Make</em></a>,
+            <a href="https://makezine.com/volume/make-2014-guide-to-3d-printing/"><em>Ultimate Guide to 3D Printing 2014</em>, p. 54</a>.</span></dd>
+      </div>
+      <div id="life">
+        <dt><a href="https://mikolalysenko.github.io/MeshLife/">MeshLife</a></dt>
+        <dd>Adapted <a href="https://0fps.net/2012/11/28/conways-game-of-life-for-curved-surfaces-part-2/">Conway’s Game of Life to curved surfaces</a>,
+          including a Möbius strip.</dd>
+      </div>
+    </dl>
+  </section>
 
-    <h3 id="tensors">ndarray, scijs and cache-oblivious tensor scans</h3>
-    <p>I started <a href="https://github.com/scijs">scijs</a> and wrote
-      <a href="https://github.com/scijs/ndarray">ndarray</a> for multidimensional arrays in JavaScript.
-      Two views of the same data can have very different memory layouts. How do you scan
-      them together efficiently?</p>
-    <ul>
-      <li><time datetime="2013-05-22">May 22, 2013</time> ·
-        <a href="https://0fps.net/2013/05/22/implementing-multidimensional-arrays-in-javascript/">Implementing Multidimensional Arrays in JavaScript</a>
-        explains shapes, strides and views.</li>
-      <li><time datetime="2013-05-28">May 28, 2013</time> ·
-        <a href="https://0fps.net/2013/05/28/cache-oblivious-array-operations/">Cache Oblivious Array Operations</a>
-        shows how <a href="https://github.com/scijs/cwise">cwise</a> generates loops for the input layouts
-        and breaks difficult scans into smaller blocks.</li>
-      <li><a href="https://0fps.net/2013/06/01/ndarray-modules/">The ndarray ecosystem</a> ·
-        <a href="https://github.com/scijs/ndarray-ops">Array operations</a> ·
-        <a href="ndarray-presentation/">Web Rebels slides</a></li>
-    </ul>
+  <section id="projects" aria-labelledby="project-title">
+    <h2 id="project-title">Recent projects</h2>
+    <dl>
+      <div id="ratnes">
+        <dt><a href="https://github.com/mikolalysenko/ratnes">RatNES</a></dt>
+        <dd>An NES emulator in <a href="https://github.com/anthropics/rattle">Rattle</a> for studying
+          <a href="https://github.com/mikolalysenko/ratnes/blob/main/runs/README.md">tool-assisted speedruns</a>.</dd>
+      </div>
+      <div>
+        <dt><a href="https://github.com/mikolalysenko/ratnes/tree/main/tools/sentar">Sentar</a></dt>
+        <dd>Reconstructs possible controller inputs from <a href="https://github.com/mikolalysenko/ratnes/releases/tag/sentar-examples-2026-12-27">gameplay recordings</a>.</dd>
+      </div>
+      <div>
+        <dt><a href="https://github.com/mikolalysenko/sdf-avbd">Signed Distance Physics</a></dt>
+        <dd>Rigid body simulation with implicit surfaces.
+          <a href="https://mikolalysenko.github.io/sdf-avbd/demo/?scene=04_vthread_nut_and_bolt&amp;cutaway=1&amp;play=1">WebGPU demo</a> ·
+          <a href="https://mikolalysenko.github.io/sdf-avbd/results/">Benchmark results</a></dd>
+      </div>
+    </dl>
+  </section>
 
-    <h3>Geometry and algorithms</h3>
+  <section id="games" aria-labelledby="games-title">
+    <h2 id="games-title">Game mutations</h2>
+    <p>I used AI to rework four classic games. For <em>The World Warrior</em>, I brought twelve <em>Street Fighter</em>
+      characters and their special moves into <em>Super Mario World</em>.</p>
     <ul>
-      <li><a href="https://github.com/mikolalysenko/greedy-mesher">greedy-mesher</a> ·
-        <a href="https://github.com/mikolalysenko/surface-nets">surface-nets</a> ·
-        <a href="https://github.com/mikolalysenko/cdt2d">Delaunay triangulation</a> ·
-        <a href="https://github.com/mikolalysenko/robust-orientation">Robust orientation</a></li>
-      <li><a href="https://github.com/mikolalysenko/box-intersect">Box intersection</a> ·
-        <a href="https://mikolalysenko.github.io/l1-path-finder/www/">Grid pathfinding demo</a> ·
-        <a href="https://github.com/mikolalysenko/functional-red-black-tree">Persistent red-black trees</a></li>
+      <li><a href="https://mikolalysenko.github.io/shrek-trigger/">Shrek Trigger</a></li>
+      <li><a href="https://mikolalysenko.github.io/secret-of-goku/">Secret of Goku</a></li>
+      <li><a href="https://mikolalysenko.github.io/smw-street-fighter/">Super Mario World II — The World Warrior</a></li>
+      <li><a href="https://mikolalysenko.github.io/final-seinfeld-7/">Final Seinfeld 7</a></li>
     </ul>
   </section>
 
-  <section id="writing" aria-labelledby="writing-title">
-    <h2 id="writing-title">More from <a href="https://0fps.net">0 FPS</a></h2>
-    <ul class="projects">
-      <li><strong>Collision detection</strong> ·
-        <a href="https://0fps.net/2015/01/07/collision-detection-part-1/">The problem</a> ·
-        <a href="https://0fps.net/2015/01/18/collision-detection-part-2/">Algorithms</a> ·
-        <a href="https://0fps.net/2015/01/23/collision-detection-part-3-benchmarks/">Benchmarks</a></li>
-      <li><strong>Replication in networked games</strong> ·
-        <a href="https://0fps.net/2014/02/10/replication-in-networked-games-overview-part-1/">Overview</a> ·
-        <a href="https://0fps.net/2014/02/17/replication-in-networked-games-latency-part-2/">Latency</a> ·
-        <a href="https://0fps.net/2014/02/26/replication-in-networked-games-spacetime-consistency-part-3/">Spacetime consistency</a> ·
-        <a href="https://0fps.net/2014/03/09/replication-in-network-games-bandwidth-part-4/">Bandwidth</a></li>
-      <li><a href="https://0fps.net/2020/12/19/peer-to-peer-ordered-search-indexes/">Peer-to-peer ordered search indexes</a> ·
-        <a href="https://0fps.net/2018/11/04/geometry-without-geometric-algebra/">Geometry without geometric algebra</a> ·
-        <a href="https://0fps.net/2012/08/29/what-is-a-solid/">What is a solid?</a></li>
-    </ul>
-  </section>
+  <aside aria-label="Additional work and references">
+    <details id="research">
+      <summary>Research papers</summary>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2610.36254">Instant Software Factories</a> · 2026</li>
+        <li><a href="https://arxiv.org/abs/2606.22704">VeriPort</a> · 2026</li>
+        <li><a href="https://doi.org/10.1145/3744916.3773229">ConfuGuard</a> · ICSE 2026</li>
+        <li><a href="https://arxiv.org/abs/2403.12196">Leveraging Large Language Models to Detect npm Malicious Packages</a> · ICSE 2025</li>
+        <li><a href="https://2024.msrconf.org/details/msr-2024-data-and-tool-showcase-track/21/MalwareBench-Malware-samples-are-not-enough">MalwareBench</a> · MSR 2024</li>
+        <li><a href="https://dblp.org/pid/61/2398.html">Earlier papers on collision detection, solid modeling and GPU simulation</a></li>
+      </ul>
+    </details>
+    <details id="talks">
+      <summary>Talks and workshops</summary>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=zWTmX6cRRqo">Delete all CVEs</a> · NodeConf EU 2026</li>
+        <li><a href="https://www.youtube.com/watch?v=cxJPiMwoIyY">AI powered malware hunting at scale</a> · NodeConf EU 2024</li>
+        <li>OpenVis Conf 2017 · <a href="https://mikolalysenko.github.io/regl-presentation/">Introducing regl</a>, PLOTCON 2016</li>
+        <li><a href="https://www.youtube.com/watch?v=YD7iqHJ0NUI">Relativistic replication</a> · NodeConf EU 2014 (<a href="https://github.com/mikolalysenko/nodeconfeu2014-slides">slides</a>)</li>
+        <li><a href="https://vimeo.com/98418285">ndarray: modular multidimensional arrays for JavaScript</a> · Web Rebels 2014 (<a href="ndarray-presentation/">slides</a>)</li>
+        <li>stack.gl · MadJS, December 2014 (<a href="madjs-stackgl-slides/">slides</a>)</li>
+        <li><a href="https://www.youtube.com/watch?v=HDRxt7BlaX0">Numerical computing in JavaScript</a> · Chicago Node.js, 2014</li>
+        <li>Workshops · <a href="https://github.com/stackgl/shader-school">ShaderSchool</a> (NodeConf 2014), <a href="https://github.com/stackgl/webgl-workshop">WebGL workshop</a> (CampJS 2014)</li>
+      </ul>
+    </details>
+    <details id="patents">
+      <summary>Seven US patents at Socket</summary>
+      <p>Patents assigned to <a href="https://patents.justia.com/assignee/socket-inc">Socket</a>, grouped by co-inventor.</p>
+      <ul>
+        <li>With Jonah Ghebremichael and Alexandros Kapravelos ·
+          <a href="https://patents.google.com/patent/US12839219B2/en">Combining software patches with minimal code changes</a></li>
+        <li>With Feross Aboukhadijeh ·
+          <a href="https://patents.google.com/patent/US12314394B2/en">Malware detection in dependencies</a>,
+          <a href="https://patents.google.com/patent/US12346443B2/en">malware classification</a>
+          and <a href="https://patents.google.com/patent/US12783692B1/en">offline patching</a></li>
+        <li>With Feross Aboukhadijeh, Benjamin Barslev Nielsen and Martin Torp ·
+          <a href="https://patents.google.com/patent/US12659345B1/en">Verifying vulnerability patterns</a>
+          and <a href="https://patents.google.com/patent/US12664289B1/en">precomputed reachability</a></li>
+        <li>With Feross Aboukhadijeh and Wenxin Jiang ·
+          <a href="https://patents.google.com/patent/US12670265B1/en">Automatic test generation for patches</a></li>
+      </ul>
+    </details>
+    <details id="writing">
+      <summary id="writing-title">More projects, demos and writing</summary>
+      <h3>Software and verification</h3>
+      <ul>
+        <li><a href="https://github.com/SocketDev/socket-patch/pull/2153">Making the Socket Patch CLI work for coding agents</a></li>
+        <li><a href="https://github.com/mikolalysenko/ratdis">ratdis</a> and
+          <a href="https://github.com/mikolalysenko/ratgnix">ratgnix</a> · Redis-compatible cache and HTTP proxy with checked contracts</li>
+        <li><a href="https://github.com/mikolalysenko/novastar-coex">NovaStar COEX</a> · LED wall controls for Home Assistant</li>
+        <li><a href="https://raw.githubusercontent.com/mikolalysenko/ratnes/main/docs/media/nes-formal-spec.pdf">NES specification (PDF)</a> ·
+          <a href="https://github.com/mikolalysenko/ratnes/issues/25">Proof discussion</a> ·
+          <a href="https://github.com/mikolalysenko/ratnes/blob/main/docs/optimality.md#the-statement">Problem statement</a> ·
+          <a href="https://github.com/mikolalysenko/ratnes/blob/main/docs/optimality.md#the-3389-frame-replay">Elián’s replay</a></li>
+        <li><a href="https://github.com/mikolalysenko/ratnes/blob/main/runs/README.md#publication-credits">TAS researchers and movie authors</a> ·
+          <a href="https://tasvideos.org/1715M">HappyLee’s route</a> ·
+          <a href="https://github.com/MrWint/smb-opt">MrWint’s smb-opt</a> ·
+          <a href="https://github.com/100thCoin/AccuracyCoin">100thCoin’s AccuracyCoin</a> ·
+          <a href="https://github.com/mikolalysenko/ratnes/blob/main/docs/test-roms.md#benchmark-credits">Hardware test authors</a></li>
+      </ul>
+      <h3>Game projects on GitHub</h3>
+      <p><a href="https://github.com/mikolalysenko/shrek-trigger">Shrek Trigger</a> ·
+        <a href="https://github.com/mikolalysenko/secret-of-goku">Secret of Goku</a> ·
+        <a href="https://github.com/mikolalysenko/smw-street-fighter">Super Mario World II — The World Warrior</a> ·
+        <a href="https://github.com/mikolalysenko/final-seinfeld-7">Final Seinfeld 7</a></p>
+      <p>Shrek Trigger and Secret of Goku use your own copy of the original SNES game.</p>
+      <h3>Graphics and scientific computing</h3>
+      <ul>
+        <li><a href="https://github.com/stackgl">stackgl</a> · <a href="https://github.com/glslify/glslify">glslify</a> ·
+          <a href="https://github.com/stackgl/headless-gl">headless-gl</a> ·
+          <a href="https://github.com/mikolalysenko/sdf-physics">Early WebGPU physics</a> ·
+          <a href="https://mikolalysenko.github.io/sdf-avbd/demo/">Physics demos</a></li>
+        <li><a href="https://0fps.net/2013/05/22/implementing-multidimensional-arrays-in-javascript/">Multidimensional arrays in JavaScript</a> ·
+          <a href="https://0fps.net/2013/06/01/ndarray-modules/">ndarray modules</a> ·
+          <a href="https://github.com/scijs/ndarray-ops">Array operations</a></li>
+        <li><a href="https://0fps.net/2012/11/19/conways-game-of-life-for-curved-surfaces-part-1/">Life on curved surfaces, part 1</a> ·
+          <a href="https://arxiv.org/abs/1111.1567">Stephan Rafler’s SmoothLife</a></li>
+        <li><a href="https://github.com/mikolalysenko/greedy-mesher">greedy-mesher</a> ·
+          <a href="https://github.com/mikolalysenko/surface-nets">surface-nets</a> ·
+          <a href="https://github.com/mikolalysenko/cdt2d">Delaunay triangulation</a> ·
+          <a href="https://github.com/mikolalysenko/robust-orientation">Robust orientation</a></li>
+        <li><a href="https://github.com/mikolalysenko/box-intersect">Box intersection</a> ·
+          <a href="https://mikolalysenko.github.io/l1-path-finder/www/">Grid pathfinding demo</a> ·
+          <a href="https://github.com/mikolalysenko/functional-red-black-tree">Persistent red-black trees</a></li>
+      </ul>
+      <h3>Voxel terrain</h3>
+      <ul>
+        <li><a href="Terrain/">Terrain demo</a> · <a href="MinecraftMeshes/">Compare meshers</a> ·
+          <a href="https://0fps.net/2012/07/07/meshing-minecraft-part-2/">Monotone meshing</a> ·
+          <a href="MinecraftMeshes2/">Colored meshes</a> · <a href="TJunctions/">T-junctions</a></li>
+        <li><a href="https://0fps.net/2012/07/10/smooth-voxel-terrain-part-1/">Smooth voxel terrain</a> ·
+          <a href="https://www.merl.com/publications/TR99-24">Sarah Frisken Gibson’s original surface nets</a> ·
+          <a href="https://github.com/mikolalysenko/isosurface">Isosurface code</a></li>
+        <li><a href="https://0fps.net/2012/07/21/simplifying-isosurfaces-part-1/">Simplifying isosurfaces</a>
+          covers <a href="https://0fps.net/2012/08/20/simplifying-isosurfaces-part-2/">volume sampling</a>.
+          <a href="Downsample/">Compare filters</a> ·
+          <a href="https://0fps.net/2018/03/03/a-level-of-detail-method-for-blocky-voxels/">Level of detail for blocky voxels</a></li>
+        <li><a href="https://0fps.net/2012/01/14/an-analysis-of-minecraft-like-engines/">Voxel engine design</a> ·
+          <a href="https://0fps.net/2013/07/03/ambient-occlusion-for-minecraft-like-worlds/">Ambient occlusion</a> ·
+          <a href="https://0fps.net/2013/07/09/texture-atlases-wrapping-and-mip-mapping/">Texture atlases and mipmaps</a> ·
+          <a href="https://0fps.net/2018/02/21/voxel-lighting/">Voxel lighting</a></li>
+      </ul>
+      <h3>More from 0 FPS</h3>
+      <ul>
+        <li><strong>Collision detection</strong> ·
+          <a href="https://0fps.net/2015/01/07/collision-detection-part-1/">The problem</a> ·
+          <a href="https://0fps.net/2015/01/18/collision-detection-part-2/">Algorithms</a> ·
+          <a href="https://0fps.net/2015/01/23/collision-detection-part-3-benchmarks/">Benchmarks</a></li>
+        <li><strong>Replication in networked games</strong> ·
+          <a href="https://0fps.net/2014/02/10/replication-in-networked-games-overview-part-1/">Overview</a> ·
+          <a href="https://0fps.net/2014/02/17/replication-in-networked-games-latency-part-2/">Latency</a> ·
+          <a href="https://0fps.net/2014/02/26/replication-in-networked-games-spacetime-consistency-part-3/">Spacetime consistency</a> ·
+          <a href="https://0fps.net/2014/03/09/replication-in-network-games-bandwidth-part-4/">Bandwidth</a></li>
+        <li><a href="https://0fps.net/2020/12/19/peer-to-peer-ordered-search-indexes/">Peer-to-peer ordered search indexes</a> ·
+          <a href="https://0fps.net/2018/11/04/geometry-without-geometric-algebra/">Geometry without geometric algebra</a> ·
+          <a href="https://0fps.net/2012/08/29/what-is-a-solid/">What is a solid?</a></li>
+      </ul>
+    </details>
+  </aside>
 
-  <h2 id="socket">Work at Socket</h2>
-
-  <p>My team builds <a href="https://github.com/SocketDev/socket-patch">Socket Patch</a>. We help developers fix a vulnerable dependency
-  even when upgrading it would break their application. I wrote about
-  <a href="https://socket.dev/blog/zero">how we validate a fix</a> and changed the
-  <a href="https://github.com/SocketDev/socket-patch/pull/2153">Rust CLI</a> so coding agents can
-  list patches without waiting for someone to press a key.</p>
-
-  <ul>
-    <li><a href="https://arxiv.org/abs/2606.22704">VeriPort</a> · Can an agent backport a fix ten times in a row?</li>
-    <li><a href="https://arxiv.org/abs/2610.36254">Instant Software Factories</a> · Why counting reopened issues missed 25 incorrect fixes.</li>
-  </ul>
-
-  <h2 id="background">Background</h2>
-  <p>I joined the team that became Socket in August 2021. In 2022 I built an
-  <a href="https://socket.dev/blog/using-gpt-at-work">LLM-based malware scanner</a> for Socket.
-  I also co-invented precomputed reachability. Before Socket I was
-  Chief Scientist at Codemao and wrote Plotly’s WebGL backend. My work on
-  <a href="#open-source">regl, stack.gl, ndarray and scijs</a> grew out of my interest in graphics and scientific computing.
-  I write about geometry at <a href="https://0fps.net">0fps.net</a>.</p>
-
-  <p>I was an ACM ICPC World Finalist with
-  <a href="https://icpc.global/community/history/brochures/world-finals-2008-brochure.pdf#page=19">Michigan Tech in 2008</a>
-  and <a href="https://icpc.global/community/history/brochures/world-finals-2009-brochure.pdf#page=41">UW–Madison in 2009</a>.
-  In 2008 I received an
-  <a href="https://archive.cra.org/CRN/articles/jan08/awards.html">Honorable Mention for the CRA Outstanding Undergraduate Researcher Award</a>.</p>
-
-  <h2 id="talks">Talks</h2>
-  <ul>
-    <li><a href="https://www.youtube.com/watch?v=zWTmX6cRRqo">Delete all CVEs</a> · NodeConf EU 2026</li>
-    <li><a href="https://www.youtube.com/watch?v=cxJPiMwoIyY">AI powered malware hunting at scale</a> · NodeConf EU 2024</li>
-    <li>OpenVis Conf 2017 · <a href="https://mikolalysenko.github.io/regl-presentation/">Introducing regl</a>, PLOTCON 2016</li>
-    <li><a href="https://www.youtube.com/watch?v=YD7iqHJ0NUI">Relativistic replication</a> · NodeConf EU 2014 (<a href="https://github.com/mikolalysenko/nodeconfeu2014-slides">slides</a>)</li>
-    <li><a href="https://vimeo.com/98418285">ndarray: modular multidimensional arrays for JavaScript</a> · Web Rebels 2014 (<a href="ndarray-presentation/">slides</a>)</li>
-    <li>stack.gl · MadJS, December 2014 (<a href="madjs-stackgl-slides/">slides</a>)</li>
-    <li><a href="https://www.youtube.com/watch?v=HDRxt7BlaX0">Numerical computing in JavaScript</a> · Chicago Node.js, 2014</li>
-    <li>Workshops · <a href="https://github.com/stackgl/shader-school">ShaderSchool</a> (NodeConf 2014), <a href="https://github.com/stackgl/webgl-workshop">WebGL workshop</a> (CampJS 2014)</li>
-  </ul>
-
-  <h2 id="research">Research</h2>
-  <ul>
-    <li><a href="https://arxiv.org/abs/2403.12196">Leveraging Large Language Models to Detect npm Malicious Packages</a> · ICSE 2025</li>
-    <li><a href="https://doi.org/10.1145/3744916.3773229">ConfuGuard</a>, on detecting package confusion attacks · ICSE 2026</li>
-    <li><a href="https://2024.msrconf.org/details/msr-2024-data-and-tool-showcase-track/21/MalwareBench-Malware-samples-are-not-enough">MalwareBench</a> · MSR 2024</li>
-    <li>Earlier work on collision detection, solid modeling and GPU simulation on <a href="https://dblp.org/pid/61/2398.html">dblp</a></li>
-  </ul>
-
-  <h3 id="patents">Seven US patents at Socket</h3>
-  <p>I’m a co-inventor on seven US patents granted to
-  <a href="https://patents.justia.com/assignee/socket-inc">Socket</a>. The latest,
-  <a href="https://patents.google.com/patent/US12839219B2/en">US 12,839,219</a>,
-  covers combining fixes for software packages while minimizing code changes.
-  I worked on it with Jonah Ghebremichael and Alexandros Kapravelos.
-  It was granted on December 22, 2026.</p>
-  <ul>
-    <li>With Feross Aboukhadijeh ·
-      <a href="https://patents.google.com/patent/US12314394B2/en">Malware detection in dependencies</a>,
-      <a href="https://patents.google.com/patent/US12346443B2/en">malware classification</a>
-      and <a href="https://patents.google.com/patent/US12783692B1/en">offline patching</a></li>
-    <li>With Feross Aboukhadijeh, Benjamin Barslev Nielsen and Martin Torp ·
-      <a href="https://patents.google.com/patent/US12659345B1/en">Verifying vulnerability patterns</a>
-      and <a href="https://patents.google.com/patent/US12664289B1/en">precomputed reachability</a></li>
-    <li>With Feross Aboukhadijeh and Wenxin Jiang ·
-      <a href="https://patents.google.com/patent/US12670265B1/en">Automatic test generation for patches</a></li>
-  </ul>
-
-  <footer class="note">
-    <a href="#top">Back to top</a> · <a href="Terrain/">Terrain demo</a> ·
+  <footer>
+    <a href="https://www.npmjs.com/~mikolalysenko">npm packages</a>
     <a href="resume.html">2016 résumé (archive)</a>
+    <a href="#top">Back to top</a>
   </footer>
 </main>
+<script>
+  function showLinkedSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target?.closest('details');
+    if (panel && !panel.open) {
+      panel.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', showLinkedSection);
+  document.querySelector('a[href="#patents"]').addEventListener('click', () => {
+    document.getElementById('patents').open = true;
+  });
+  showLinkedSection();
+</script>
 </body>
 </html>
